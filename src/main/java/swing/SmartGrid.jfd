@@ -1,0 +1,517 @@
+JFDML JFormDesigner: "7.0.2.4.305" Java: "11.0.5" encoding: "UTF-8"
+
+new FormModel {
+	contentType: "form/swing"
+	root: new FormRoot {
+		add( new FormWindow( "javax.swing.JFrame", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+			name: "Login"
+			add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+				name: "panel1"
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "welcome_label"
+					"text": "欢迎登录智能电网客户端！"
+					"font": &Font0 new java.awt.Font( "宋体", 0, 20 )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 70
+					"y": 30
+					"width": 260
+				} )
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "name_label"
+					"text": "用户名"
+					"font": &Font1 new java.awt.Font( "宋体", 0, 16 )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 45
+					"y": 85
+				} )
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "pass_label"
+					"text": "密码"
+					"font": #Font1
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 48
+					"height": 19
+					"x": 45
+					"y": 135
+				} )
+				add( new FormComponent( "javax.swing.JTextField" ) {
+					name: "name_textField"
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 130
+					"y": 80
+					"width": 205
+				} )
+				add( new FormComponent( "javax.swing.JButton" ) {
+					name: "submit_button"
+					"text": "登录"
+					"font": &Font2 new java.awt.Font( "宋体", 0, 16 )
+					addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "submit_buttonActionPerformed", true ) )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 80
+					"y": 205
+					"width": 85
+					"height": 35
+				} )
+				add( new FormComponent( "javax.swing.JButton" ) {
+					name: "reg_button"
+					"text": "注册"
+					"font": #Font2
+					addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "reg_buttonActionPerformed", true ) )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 85
+					"height": 35
+					"x": 225
+					"y": 205
+				} )
+				add( new FormComponent( "javax.swing.JPasswordField" ) {
+					name: "passwordField1"
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 130
+					"y": 130
+					"width": 205
+					"height": 30
+				} )
+				add( new FormComponent( "javax.swing.JRadioButton" ) {
+					name: "manager_radioButton"
+					"text": "管理员"
+					"font": new java.awt.Font( "宋体", 0, 14 )
+					"$buttonGroup": new FormReference( "buttonGroup1" )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 95
+					"y": 175
+					"width": 95
+				} )
+				add( new FormComponent( "javax.swing.JRadioButton" ) {
+					name: "user_radioButton"
+					"text": "普通用户"
+					"font": new java.awt.Font( "宋体", 0, 14 )
+					"$buttonGroup": new FormReference( "buttonGroup1" )
+					"selected": true
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 200
+					"y": 175
+					"width": 105
+				} )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"x": 5
+				"y": 5
+				"height": 260
+				"width": 390
+			} )
+		}, new FormLayoutConstraints( null ) {
+			"location": new java.awt.Point( 0, 5 )
+			"size": &Dimension0 new java.awt.Dimension( 400, 300 )
+		} )
+		add( new FormWindow( "javax.swing.JFrame", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+			name: "Register"
+			add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+				name: "panel2"
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "welcome_label2"
+					"text": "欢迎注册智能电网系统！"
+					"font": #Font0
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 80
+					"y": 40
+					"width": 230
+				} )
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "name_label2"
+					"text": "用户名"
+					"font": #Font1
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 45
+					"y": 100
+				} )
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "pass_label2"
+					"text": "密码"
+					"font": #Font1
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 48
+					"height": 19
+					"x": 45
+					"y": 150
+				} )
+				add( new FormComponent( "javax.swing.JTextField" ) {
+					name: "name_textField2"
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"x": 130
+					"y": 95
+					"width": 205
+				} )
+				add( new FormComponent( "javax.swing.JButton" ) {
+					name: "reg_button2"
+					"text": "注册"
+					"font": #Font2
+					addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "reg_button2ActionPerformed", true ) )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 85
+					"height": 35
+					"x": 80
+					"y": 205
+				} )
+				add( new FormComponent( "javax.swing.JButton" ) {
+					name: "cancel_button"
+					"text": "返回"
+					"font": #Font2
+					addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "cancel_buttonActionPerformed", true ) )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 85
+					"height": 35
+					"x": 225
+					"y": 205
+				} )
+				add( new FormComponent( "javax.swing.JPasswordField" ) {
+					name: "passwordField2"
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+					"width": 205
+					"height": 30
+					"x": 130
+					"y": 145
+				} )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"width": 390
+				"height": 260
+				"x": 5
+				"y": 5
+			} )
+		}, new FormLayoutConstraints( null ) {
+			"size": #Dimension0
+			"location": new java.awt.Point( 430, 5 )
+		} )
+		add( new FormWindow( "javax.swing.JFrame", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+			name: "User"
+			add( new FormContainer( "javax.swing.JTabbedPane", new FormLayoutManager( class javax.swing.JTabbedPane ) ) {
+				name: "tabbedPane1"
+				"font": new java.awt.Font( "Microsoft YaHei UI", 0, 13 )
+				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+					name: "upload_panel"
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "choose_label"
+						"text": "请选择要上传的文件路径："
+						"font": &Font3 new java.awt.Font( "宋体", 0, 16 )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 25
+					} )
+					add( new FormComponent( "javax.swing.JTextField" ) {
+						name: "choose_textField"
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 20
+						"y": 55
+						"width": 265
+						"height": 35
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "choose_button"
+						"text": "选择"
+						"font": new java.awt.Font( "宋体", 0, 14 )
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "choose_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 305
+						"y": 55
+						"height": 35
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "update_button"
+						"text": "加密上传"
+						"font": new java.awt.Font( "新宋体", 0, 14 )
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "update_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 285
+						"y": 105
+						"width": 100
+						"height": 30
+					} )
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "keywords_label"
+						"text": "提取的文件关键词集合为："
+						"font": #Font3
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"width": 192
+						"height": 19
+						"x": 25
+						"y": 155
+					} )
+					add( new FormContainer( "javax.swing.JScrollPane", new FormLayoutManager( class javax.swing.JScrollPane ) ) {
+						name: "scrollPane1"
+						add( new FormComponent( "javax.swing.JTextArea" ) {
+							name: "keywords_textArea"
+						} )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 185
+						"width": 360
+						"height": 40
+					} )
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "touser_label"
+						"text": "文件分享对象"
+						"font": new java.awt.Font( "宋体", 0, 16 )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 110
+						"width": 110
+					} )
+					add( new FormComponent( "javax.swing.JTextField" ) {
+						name: "touser_textField"
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 145
+						"y": 105
+						"width": 110
+					} )
+				}, new FormLayoutConstraints( null ) {
+					"title": "上传"
+				} )
+				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+					name: "search_panel"
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "search_label"
+						"text": "请输入要查询的关键词集合(用逗号分隔)："
+						"font": #Font3
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 25
+					} )
+					add( new FormComponent( "javax.swing.JTextField" ) {
+						name: "search_textField"
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"width": 265
+						"height": 35
+						"x": 20
+						"y": 55
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "search_button"
+						"text": "查询"
+						"font": &Font4 new java.awt.Font( "宋体", 0, 15 )
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "search_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"width": 90
+						"height": 35
+						"x": 305
+						"y": 55
+					} )
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "id_label"
+						"text": "查询到的密文有(选择需要的密文进行保存)："
+						"font": #Font3
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 110
+					} )
+					add( new FormContainer( "javax.swing.JScrollPane", new FormLayoutManager( class javax.swing.JScrollPane ) ) {
+						name: "scrollPane2"
+						add( new FormComponent( "javax.swing.JList" ) {
+							name: "id_list"
+							addEvent( new FormEvent( "javax.swing.event.ListSelectionListener", "valueChanged", "id_listValueChanged", true ) )
+						} )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 140
+						"width": 260
+						"height": 80
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "result_button"
+						"text": "解密保存"
+						"font": new java.awt.Font( "宋体", 0, 15 )
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "result_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 300
+						"y": 155
+						"width": 100
+						"height": 40
+					} )
+				}, new FormLayoutConstraints( null ) {
+					"title": "查询"
+				} )
+				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+					name: "del_panel"
+					add( new FormComponent( "javax.swing.JLabel" ) {
+						name: "del_label"
+						"text": "请输入要删除的文件ID："
+						"font": #Font3
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"x": 25
+						"y": 25
+					} )
+					add( new FormComponent( "javax.swing.JTextField" ) {
+						name: "del_textField"
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"width": 265
+						"height": 35
+						"x": 20
+						"y": 55
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "del_button"
+						"text": "确定"
+						"font": #Font4
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "del_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+						"width": 90
+						"height": 35
+						"x": 305
+						"y": 55
+					} )
+				}, new FormLayoutConstraints( null ) {
+					"title": "删除"
+				} )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"width": 405
+				"height": 265
+				"x": 0
+			} )
+		}, new FormLayoutConstraints( null ) {
+			"size": new java.awt.Dimension( 410, 309 )
+			"location": new java.awt.Point( 0, 321 )
+		} )
+		add( new FormWindow( "javax.swing.JFrame", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+			name: "Manager"
+			add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class java.awt.GridBagLayout ) {
+				"$columnSpecs": "32, 317, 32"
+				"$rowSpecs": "39, 7, 138, 9, 37"
+				"$hGap": 5
+				"$vGap": 5
+				"$alignTop": true
+				"$alignLeft": true
+			} ) {
+				name: "panel3"
+				add( new FormComponent( "javax.swing.JLabel" ) {
+					name: "manage_label"
+					"text": "用户管理"
+					"font": new com.jformdesigner.model.SwingDerivedFont( null, 0, 4, false )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+					"gridx": 1
+					"hAlign": 0
+				} )
+				add( new FormContainer( "javax.swing.JScrollPane", new FormLayoutManager( class javax.swing.JScrollPane ) ) {
+					name: "scrollPane4"
+					add( new FormComponent( "javax.swing.JTable" ) {
+						name: "manage_table"
+						"model": new com.jformdesigner.model.SwingTableModel( new java.util.Vector {
+							add( new java.util.Vector {
+								add( null )
+								add( null )
+							} )
+						}, new java.util.Vector {
+							add( "用户名" )
+							add( "密码" )
+						}, new java.util.Vector {
+							add( class java.lang.String )
+							add( class java.lang.String )
+						}, new java.util.Vector {
+							add( null )
+							add( null )
+						}, new java.util.Vector {
+							add( null )
+							add( null )
+						} )
+						auxiliary() {
+							"JavaCodeGenerator.postInitCode": "Object[][] cellData=null;\n    String[] headers = { \"用户名\",\"密码\" };\n    \t\t\n    \tmodel = new DefaultTableModel(cellData, headers) {\n\n\t\t\t\tprivate static final long serialVersionUID = 1L;\n\n\t\t\t\tpublic boolean isCellEditable(int row, int column) {\n\t        \t    return false;\n\t        \t  }\n\t        \t};\n\tmanage_table.setModel(model);"
+						}
+					} )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+					"gridy": 2
+					"gridx": 1
+				} )
+				add( new FormComponent( "javax.swing.JSeparator" ) {
+					name: "separator1"
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+					"gridy": 1
+					"gridwidth": 3
+				} )
+				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class java.awt.GridBagLayout ) {
+					"$columnSpecs": "0, 100, 50, 100, 0"
+					"$rowSpecs": "0"
+					"$hGap": 5
+					"$vGap": 5
+					"$alignLeft": true
+					"$alignTop": true
+				} ) {
+					name: "panel5"
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "deluser_button"
+						"text": "删除用户"
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "deluser_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+						"gridx": 1
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "back_button"
+						"text": "退出"
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "back_buttonActionPerformed", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+						"gridx": 3
+					} )
+				}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+					"gridx": 1
+					"gridy": 4
+				} )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"width": 390
+				"height": 260
+				"x": 5
+				"y": 5
+			} )
+		}, new FormLayoutConstraints( null ) {
+			"size": #Dimension0
+			"location": new java.awt.Point( 430, 335 )
+		} )
+		add( new FormWindow( "javax.swing.JDialog", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+			name: "Reg_dialog"
+			add( new FormComponent( "javax.swing.JLabel" ) {
+				name: "label1"
+				"text": "注册成功！您的公钥为"
+				"font": &Font5 new java.awt.Font( "宋体", 0, 16 )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"x": 85
+				"y": 15
+			} )
+			add( new FormComponent( "javax.swing.JLabel" ) {
+				name: "label3"
+				"text": "您的私钥为"
+				"font": #Font5
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"width": 130
+				"height": 19
+				"x": 85
+				"y": 85
+			} )
+			add( new FormComponent( "javax.swing.JTextField" ) {
+				name: "pk_textField"
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"x": 45
+				"y": 40
+				"width": 240
+			} )
+			add( new FormComponent( "javax.swing.JTextField" ) {
+				name: "sk_textField"
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"x": 45
+				"y": 110
+				"width": 240
+			} )
+			add( new FormComponent( "javax.swing.JButton" ) {
+				name: "rs_button"
+				"text": "确定"
+				"font": new java.awt.Font( "宋体", 0, 15 )
+				addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "rs_buttonActionPerformed", true ) )
+			}, new FormLayoutConstraints( class com.jformdesigner.runtime.NullConstraints ) {
+				"x": 115
+				"y": 155
+				"width": 95
+			} )
+		}, new FormLayoutConstraints( null ) {
+			"location": new java.awt.Point( 840, 80 )
+			"size": new java.awt.Dimension( 320, 230 )
+		} )
+		add( new FormNonVisual( "javax.swing.ButtonGroup" ) {
+			name: "buttonGroup1"
+		}, new FormLayoutConstraints( null ) {
+			"location": new java.awt.Point( 0, 651 )
+		} )
+	}
+}
