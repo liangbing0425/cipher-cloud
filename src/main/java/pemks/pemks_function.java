@@ -44,15 +44,21 @@ public class pemks_function {
     static int l1 = 5;
 //    static String CT = "";   //DO生成的加密索引
 //    static String Tw = "";   //用户生成的陷门
-    public Pairing bp = PairingFactory.getPairing("a.properties");
+    public static Pairing bp = PairingFactory.getPairing("a.properties");
 
-    public    Field G1 = bp.getG1();
-    public    Field G2 = bp.getG2();
-    public    Field GT = bp.getGT();
-    public    Field Zq = bp.getZr();
+    public  static  Field G1 = bp.getG1();
+    public  static  Field G2 = bp.getG2();
+    public  static  Field GT = bp.getGT();
+    public  static  Field Zq = bp.getZr();
 
-    Element g1 = G1.newRandomElement().getImmutable();
-    Element g2 = G2.newRandomElement().getImmutable();
+
+
+    public static Element g1 = G1.newRandomElement().getImmutable();
+    public static Element g2 = G2.newRandomElement().getImmutable();
+
+    public static Map<String, Element> key_map = KeyGen(Zq,g1,g2);
+    public static Element g1_e_alpha = key_map.get("sk"); //用户私钥
+    public static Element g2_e_alpha = key_map.get("pk_h");
     public static void main(String[] args) throws NoSuchProviderException, NoSuchAlgorithmException, IllegalBlockSizeException, BadPaddingException, NoSuchPaddingException, InvalidKeyException {
         // 一、基于特定椭圆曲线类型生成Pairing实例
         // 1.从文件导入椭圆曲线参数
@@ -79,7 +85,7 @@ public class pemks_function {
             plainfile = sc.nextLine();
         }
         Map<String, String> ct_map = encryption(GT, bp, Zq, g1, g2, g2_e_alpha, plainfile);
-        String secret_kf = ct_map.get("kf"); //用户私钥
+        String secret_kf = ct_map.get("kf"); //文件私钥
         String CT = ct_map.get("final_ct");
 
 /**            D. Trapdoor Generation         **/
@@ -112,7 +118,6 @@ public class pemks_function {
         /**            解密文件部分           **/
         byte[] bs = new byte[SM4_BLOCK_SIZE];
         System.arraycopy(hexStringToBytes(secret_kf), 0, bs, 0, SM4_BLOCK_SIZE);
-//        String dp = "C:\\Users\\97444\\Desktop\\c.txt";//解密后文件
         sm4_decryptedData = SM4Util.decrypt_ECB_Padding(bs, hexStringToBytes(filecontent));
         String b = new String(sm4_decryptedData);
         System.out.println(b);

@@ -19,20 +19,20 @@ package pemks.entity;
 public class search_param {
 
     private Integer id;
-    private String DO_name;
+    private String owner;
 
     public int getid(){
         return this.id;
     }
-    public String getname(){
-        return this.DO_name;
+    public String getOwner(){
+        return this.owner;
     }
 
     public void setId(Integer id) {
         this.id = id;
     }
 
-    public void setName(String name) {
-        this.DO_name = name;
+    public void setOwner(String name) {
+        this.owner = name;
     }
 }

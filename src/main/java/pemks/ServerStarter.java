@@ -5,7 +5,7 @@ import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.servlet.ServletContextHandler;
 import pemks.filter.AuthFilter;
 import pemks.servlet.FileServlet;
-import pemks.servlet.SearchServlet;
+import pemks.servlet.LocalServlet;
 import pemks.servlet.UserServlet;
 
 import java.io.InputStream;
@@ -47,9 +47,9 @@ public class ServerStarter {
         context.addFilter(AuthFilter.class, "/*", EnumSet.of(DispatcherType.REQUEST));
 
         // 注册Servlet
+        context.addServlet(LocalServlet.class,"/local/*");
         context.addServlet(UserServlet.class, "/smartgrid/*");
-        context.addServlet(FileServlet.class, "/smartgrid/post_CT");
-        context.addServlet(SearchServlet.class, "/smartgrid/Tw_search");
+        context.addServlet(FileServlet.class, "/file/*");
 
         server.setHandler(context);
         server.start();

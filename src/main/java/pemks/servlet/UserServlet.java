@@ -87,6 +87,7 @@ public class UserServlet extends HttpServlet {
     private void handleUserLogin(HttpServletRequest request, JsonObject responseJson)
             throws SQLException {
 
+        System.out.println(request);
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 

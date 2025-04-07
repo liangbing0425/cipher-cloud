@@ -26,7 +26,8 @@ public class UserDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, user.getUsername());
-            stmt.setString(2, encodePassword(user.getPassword()));
+//            stmt.setString(2, encodePassword(user.getPassword()));
+            stmt.setString(2, user.getPassword());
             stmt.setString(3, user.getPkG1());
             stmt.setString(4, user.getPkG2());
             stmt.setString(5, user.getPkH());
@@ -60,7 +61,8 @@ public class UserDAO {
     }
 
     public boolean validatePassword(String rawPassword, String encodedPassword) {
-        return PasswordUtil.matches(rawPassword, encodedPassword);
+        return rawPassword.equals(encodedPassword);
+//        return PasswordUtil.matches(rawPassword, encodedPassword);
     }
 
     private String encodePassword(String rawPassword) {
