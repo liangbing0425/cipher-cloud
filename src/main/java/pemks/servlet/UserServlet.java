@@ -6,6 +6,8 @@ package pemks.servlet;/**
  */
 import java.io.*;
 import java.sql.*;
+import java.util.Enumeration;
+import java.util.List;
 
 import com.google.gson.*;
 import jakarta.servlet.ServletException;
@@ -20,7 +22,8 @@ import pemks.entity.User;
 @WebServlet(
         name = "UserServlet",
         urlPatterns = {"/smartgrid/register", "/smartgrid/login",
-                "/smartgrid/manager_login","/smartgrid/getuser_pk"},
+                "/smartgrid/manager_login","/smartgrid/getuser_pk",
+                "/smartgrid/get_alluser"},
         loadOnStartup = 1
 )
 public class UserServlet extends HttpServlet {
@@ -46,6 +49,28 @@ public class UserServlet extends HttpServlet {
                     break;
                 case "/getuser_pk":
                     handleGetPublicKey(request, jsonResponse);
+                    break;
+                default:
+                    sendError(response, 404, "Not Found");
+            }
+        } catch (Exception e) {
+            sendError(response, 500, "Server Error: " + e.getMessage());
+        }
+
+        response.getWriter().print(jsonResponse.toString());
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("application/json;charset=UTF-8");
+        String path = request.getPathInfo();
+        JsonObject jsonResponse = new JsonObject();
+
+        try {
+            switch(path) {
+                case "/get_alluser":
+                    handleGetAllUsers(request, jsonResponse);
                     break;
                 default:
                     sendError(response, 404, "Not Found");
@@ -87,7 +112,6 @@ public class UserServlet extends HttpServlet {
     private void handleUserLogin(HttpServletRequest request, JsonObject responseJson)
             throws SQLException {
 
-        System.out.println(request);
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
@@ -128,6 +152,34 @@ public class UserServlet extends HttpServlet {
             responseJson.addProperty("status", 401);
             responseJson.addProperty("message", "Invalid credentials");
         }
+    }
+
+    // 普通用户登录
+    private void handleGetAllUsers(HttpServletRequest request, JsonObject responseJson) throws SQLException {
+        List<User> users = userDAO.getAllUsers();
+        if (users != null) {
+            // 创建 JsonArray 来存储用户列表
+            JsonArray jsonUsersArray = new JsonArray();
+
+            // 遍历用户列表，将每个 User 对象添加到 JsonArray
+            for (User user : users) {
+                JsonObject userJson = new JsonObject();
+                userJson.addProperty("username", user.getUsername());
+                userJson.addProperty("password", user.getPassword());
+                // 添加其他字段...
+                jsonUsersArray.add(userJson);
+            }
+
+            responseJson.addProperty("status", 200);
+
+            // 将 jsonResponse 添加到 responseJson 中
+            responseJson.add("data", jsonUsersArray);
+            return;
+        }
+
+        // 如果 users 为 null，可以返回错误信息
+        responseJson.addProperty("status", 404);
+        responseJson.addProperty("message", "No users found");
     }
 
     // 获取用户公钥

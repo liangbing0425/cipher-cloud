@@ -160,36 +160,37 @@ public class SmartGrid {
                             ;
                     String result3 = HttpClientUtil.post(config2);
                     JSONObject temp3 = JSON.parseObject(result3);
-//                    if(!result3.equals("fail")){
-//                        String url3 = "http://127.0.0.1:8181/local/save_kf";
-//                        Map<String, Object> map3 = new HashMap<String, Object>();
-//                        map3.put("file_id", Integer.valueOf(temp3.getIntValue("data")));
-//                        map3.put("file_kf", secret_kf);
-//                        map3.put("update_user", Login_user);
-//                        String jsonmap3 = JSON.toJSONString(map3);
-//                        HttpConfig config3 = HttpConfig.custom()
-//                                .headers(headers)	//设置headers，不需要时则无需设置
-//                                .timeout(10000) 		//超时
-//                                .url(url3)           //设置请求的url
-////                        .map(map)			//设置请求参数，没有则无需设置
-//                                .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
-//                                //.client(client)     //如果只是简单使用，无需设置，会自动获取默认的一个client对象
-//                                //.inenc("utf-8")   //设置请求编码，如果请求返回一直，不需要再单独设置
-//                                //.inenc("utf-8")   //设置返回编码，如果请求返回一直，不需要再单独设置
+                    if(temp3.getIntValue("status")==200){
+                        String url3 = "http://127.0.0.1:8181/local/save_kf";
+                        Map<String, Object> map3 = new HashMap<String, Object>();
+                        map3.put("file_id", temp3.getIntValue("data"));
+                        map3.put("kf", secret_kf);
+                        map3.put("owner", Login_user);
+                        String jsonmap3 = JSON.toJSONString(map3);
+                        HttpConfig config3 = HttpConfig.custom()
+                                .headers(headers)	//设置headers，不需要时则无需设置
+                                .timeout(10000) 		//超时
+                                .url(url3)           //设置请求的url
+                                .map(map3)			//设置请求参数，没有则无需设置
+                                .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
+                                //.client(client)     //如果只是简单使用，无需设置，会自动获取默认的一个client对象
+                                //.inenc("utf-8")   //设置请求编码，如果请求返回一直，不需要再单独设置
+                                //.inenc("utf-8")   //设置返回编码，如果请求返回一直，不需要再单独设置
 //                                .json(jsonmap3) //json方式请求的话，就不用设置map方法，当然二者可以共用。
-//                                //.context(HttpCookies.custom().getContext())      //设置cookie，用于完成携带cookie的操作
-//                                //.out(new FileOutputStream("保存地址"))              //下载的话，设置这个方法,否则不要设置
-//                                //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
-//                                ;
-//                        String result4 = HttpClientUtil.post(config3);
-//                        if(!result4.equals("")){
-//                            JOptionPane.showMessageDialog(null, "加密上传成功！");
-//                        }else {
-//                            JOptionPane.showMessageDialog(null, "上传失败！");
-//                        }
-//                    }else{
-//                        JOptionPane.showMessageDialog(null, "上传失败！");
-//                    }
+                                //.context(HttpCookies.custom().getContext())      //设置cookie，用于完成携带cookie的操作
+                                //.out(new FileOutputStream("保存地址"))              //下载的话，设置这个方法,否则不要设置
+                                //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
+                                ;
+                        String result4 = HttpClientUtil.post(config3);
+                        JSONObject temp4 = JSON.parseObject(result4);
+                        if(temp4.getIntValue("status")==200){
+                            JOptionPane.showMessageDialog(null, "加密上传成功！");
+                        }else {
+                            JOptionPane.showMessageDialog(null, "上传失败！");
+                        }
+                    }else{
+                        JOptionPane.showMessageDialog(null, "上传失败！");
+                    }
 
                 }else{
                     JOptionPane.showMessageDialog(null, "上传失败！");
@@ -343,7 +344,7 @@ public class SmartGrid {
               ;
         String download_CT = HttpClientUtil.post(config);
         if(!download_CT.equals("")){
-            String url2 = "http://127.0.0.1:8181/local/getuser_kf";
+            String url2 = "http://127.0.0.1:8181/local/get_kf";
             Map<String, Object> map2 = new HashMap<String, Object>();
             map2.put("file_id", sID);
             HttpConfig config2 = HttpConfig.custom()
@@ -353,7 +354,9 @@ public class SmartGrid {
                     .map(map2)			//设置请求参数，没有则无需设置
                     .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
                     ;
-//            String secret_kf = HttpClientUtil.post(config2);
+            String result = HttpClientUtil.post(config2);
+            JSONObject json = JSON.parseObject(result);
+            String secret_kf = json.getString("data");
             if(secret_kf.equals("")){
                 JOptionPane.showMessageDialog(null, "无法获取解密密钥！");
             }else{
@@ -563,7 +566,7 @@ public class SmartGrid {
                 }else if(manager_radioButton.isSelected()){
                     String url = "http://127.0.0.1:8181/smartgrid/manager_login";
                     Header[] headers 	= HttpHeader.custom()
-                                                        .userAgent("javacl")
+                            .userAgent("javacl")
                             .contentType("application/x-www-form-urlencoded") // 声明表单类型[1](@ref)
                             .other("customer", "自定义")
                             .build();
@@ -577,19 +580,19 @@ public class SmartGrid {
                             .headers(headers)	//设置headers，不需要时则无需设置
                             .timeout(10000) 		//超时
                             .url(url)           //设置请求的url
-//                            .map(map)			//设置请求参数，没有则无需设置
+                            .map(map)			//设置请求参数，没有则无需设置
                             .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
                             //.client(client)     //如果只是简单使用，无需设置，会自动获取默认的一个client对象
                             //.inenc("utf-8")   //设置请求编码，如果请求返回一直，不需要再单独设置
                             //.inenc("utf-8")   //设置返回编码，如果请求返回一直，不需要再单独设置
-                            .json(jsonmap) //json方式请求的话，就不用设置map方法，当然二者可以共用。
+//                            .json(jsonmap) //json方式请求的话，就不用设置map方法，当然二者可以共用。
                             //.context(HttpCookies.custom().getContext())      //设置cookie，用于完成携带cookie的操作
                             //.out(new FileOutputStream("保存地址"))              //下载的话，设置这个方法,否则不要设置
                             //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
                             ;
                     String result2 = HttpClientUtil.post(config);
-
-                    if(result2.equals("success")){
+                    JSONObject regResp2 = JSON.parseObject(result2);
+                    if(regResp2.getIntValue("status") == 200){
                         Login.setVisible(false);
                         Manager.setVisible(true);
                         Login_user = sub_name;
@@ -602,9 +605,10 @@ public class SmartGrid {
                                 .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
                                 ;
                         String result3 = HttpClientUtil.get(config2);
-                        if(!result3.equals("")) {
+                        JSONObject regResp3 = JSON.parseObject(result3);
+                        if(regResp3.getIntValue("status") == 200){
                             List<pemks.entity.User> sp = new ArrayList<>();
-                            JSONArray a = (JSONArray) JSONArray.parse(result3);
+                            JSONArray a = regResp3.getJSONArray("data");
                             for (int i=0;i<a.size();i++){
                                 sp.add(JSONObject.toJavaObject((JSON)a.get(i), pemks.entity.User.class));
                             }
@@ -616,7 +620,7 @@ public class SmartGrid {
 //                            manage_table.setModel(mm);
                         }
 
-                    }else if(result2.equals("non-register")){
+                    }else if(regResp2.getIntValue("status") == 403){
                         JOptionPane.showMessageDialog(null, "您不是管理员！");
                     }else{
                         JOptionPane.showMessageDialog(null, "密码或用户名错误！");

@@ -13,7 +13,8 @@ import java.io.IOException;
 @WebServlet(
         name = "LocalServlet",
         urlPatterns = {"/local/save_kf", "/local/getuser_sk",
-                "/local/del_file", "/local/save_sk"},
+                       "/local/del_file", "/local/save_sk",
+                       "/local/get_kf",},
         loadOnStartup = 1
 )
 public class LocalServlet extends HttpServlet {
@@ -32,6 +33,9 @@ public class LocalServlet extends HttpServlet {
             switch (path) {
                 case "/save_kf":
                     handleSaveKF(request, json);
+                    break;
+                case "/get_kf":
+                    handleGetKF(request, json);
                     break;
                 case "/getuser_sk":
                     handleGetSK(request, json);
@@ -55,8 +59,8 @@ public class LocalServlet extends HttpServlet {
     // 保存文件密钥
     private void handleSaveKF(HttpServletRequest request, JsonObject json) {
         int fileId = Integer.parseInt(request.getParameter("file_id"));
-        String kf = request.getParameter("file_kf");
-        String owner = request.getParameter("update_user");
+        String kf = request.getParameter("kf");
+        String owner = request.getParameter("owner");
 
         if (fileSecretDAO.saveKF(fileId, kf, owner)) {
             json.addProperty("status", 200);
@@ -75,6 +79,19 @@ public class LocalServlet extends HttpServlet {
         if (sk != null) {
             json.addProperty("status", 200);
             json.addProperty("data", sk);
+        } else {
+            json.addProperty("status", 404);
+            json.addProperty("message", "Secret key not found");
+        }
+    }
+
+    private void handleGetKF(HttpServletRequest request, JsonObject json) {
+        int fileId = Integer.parseInt(request.getParameter("file_id"));
+        String kf = fileSecretDAO.getKF(fileId);
+
+        if (kf != null) {
+            json.addProperty("status", 200);
+            json.addProperty("data", kf);
         } else {
             json.addProperty("status", 404);
             json.addProperty("message", "Secret key not found");

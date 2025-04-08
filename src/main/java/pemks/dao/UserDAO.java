@@ -6,6 +6,8 @@ import java.sql.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import pemks.util.DBUtil;
 import pemks.util.PasswordUtil;
@@ -57,6 +59,25 @@ public class UserDAO {
                 return user;
             }
             return null;
+        }
+    }
+
+    public List<User> getAllUsers() {
+        String sql = "SELECT username,password FROM users";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            List<User> users = new ArrayList<>();
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                User user = new User();
+                user.setUsername(rs.getString("username"));
+                user.setPassword(rs.getString("password"));
+                users.add(user);
+            }
+            return users;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
