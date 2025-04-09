@@ -73,7 +73,7 @@ public class LocalServlet extends HttpServlet {
 
     // 获取用户私钥
     private void handleGetSK(HttpServletRequest request, JsonObject json) {
-        String username = "admin";
+        String username = request.getParameter("username");
         String sk = userSecretDAO.getSK(username);
 
         if (sk != null) {

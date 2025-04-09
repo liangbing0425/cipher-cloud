@@ -61,11 +61,7 @@ import java.util.Map;
  */
 public class SmartGrid {
     public static pemks_function pf = new pemks_function();
-    public static Pairing bp;
-    public static Field G1,G2,GT,Zq;
-    public static Element g1,g2;
-//    public static Element g1_e_alpha;
-//    public static String CT;
+
     public static String secret_kf;
     public static String Login_user;
     public static DefaultTableModel model;
@@ -120,19 +116,19 @@ public class SmartGrid {
                 // 获取最外层属性
                 JSONObject dataObject = temp.getJSONObject("data");
                 if(!dataObject.equals("")){
-//                    String touser_g1 = dataObject.getString("pkG1");
-//                    String touser_g2 = dataObject.getString("pkG2");
-//                    String touser_h = dataObject.getString("pkH");
-//
-//                    Element Touser_g1 = G1.newRandomElement().setToZero();
-//                    Touser_g1.setFromBytes(pf.hexStringToBytes(touser_g1));
-//                    Element Touser_g2 = G2.newRandomElement().setToZero();
-//                    Touser_g2.setFromBytes(pf.hexStringToBytes(touser_g2));
-//                    Element Touser_h = G2.newRandomElement().setToZero();
-//                    Touser_h.setFromBytes(pf.hexStringToBytes(touser_h));
+                    String touser_g1 = dataObject.getString("pkG1");
+                    String touser_g2 = dataObject.getString("pkG2");
+                    String touser_h = dataObject.getString("pkH");
 
-                    Map<String, String> ct_map = pf.encryption(pf.GT, pf.bp, pf.Zq, pf.g1, pf.g2, pf.g2_e_alpha, plainfile);
-                    secret_kf = ct_map.get("kf"); //用户秘密值
+                    Element pk_g1_element = pf.G1.newRandomElement();
+                    int result1 = pk_g1_element.setFromBytes(pf.hexStringToBytes(touser_g1));
+                    Element pk_g2_element = pf.G1.newRandomElement();
+                    pk_g2_element.setFromBytes(pf.hexStringToBytes(touser_g2));
+                    Element pk_h_element = pf.G1.newRandomElement();
+                    pk_h_element.setFromBytes(pf.hexStringToBytes(touser_h));
+
+                    Map<String, String> ct_map = pf.encryption(pf.GT, pf.bp, pf.Zq, pk_g1_element, pk_g2_element, pk_h_element, plainfile);
+                    String secret_kf = ct_map.get("kf"); //文件秘密值
                     String CT = ct_map.get("final_ct");
                     String keywords = ct_map.get("keywords");
                     String Tw = ct_map.get("Tw");
@@ -236,16 +232,15 @@ public class SmartGrid {
             // 获取最外层属性
             JSONObject dataObject = temp.getJSONObject("data");
             if(temp.getIntValue("status")==200){
-                String touser_g1 = dataObject.getString("pkG1");
-                String touser_g2 = dataObject.getString("pkG2");
-                String touser_h = dataObject.getString("pkH");
-                String search_g1 = touser_g1;
-                Element Search_g1 = G1.newRandomElement().setToZero();
-                Search_g1.setFromBytes(pf.hexStringToBytes(search_g1));
+
+                String user_g1 = dataObject.getString("pkG1");
+
+                Element pk_g1_element = pf.G1.newRandomElement();
+                int result1 = pk_g1_element.setFromBytes(pf.hexStringToBytes(user_g1));
 
                 String url3 = "http://127.0.0.1:8181/local/getuser_sk";
                 Map<String, Object> map3 = new HashMap<String, Object>();
-                map3.put("owner_name", Login_user);
+                map3.put("username", Login_user);
                 HttpConfig config3 = HttpConfig.custom()
                         .headers(headers)	//设置headers，不需要时则无需设置
                         .timeout(10000) 		//超时
@@ -256,9 +251,9 @@ public class SmartGrid {
                 String result3 = HttpClientUtil.post(config3);
                 JSONObject json = JSON.parseObject(result3);
                 if(json.getIntValue("status")==200){
-//                    Element Search_sk = G1.newRandomElement().setToZero();
-//                    Search_sk.setFromBytes(pf.hexStringToBytes(json.getString("data")));
-                    String Tw = pf.trapdoor(testwords, pf.Zq, pf.g1, pf.g1_e_alpha, pf.bp);
+                    Element Search_sk = pf.G1.newRandomElement().setToZero();
+                    Search_sk.setFromBytes(pf.hexStringToBytes(json.getString("data")));
+                    String Tw = pf.trapdoor(testwords, pf.Zq, pk_g1_element, Search_sk, pf.bp);
                     if(!Tw.equals("")){
                         String url2 = "http://127.0.0.1:8181/file/Tw_search";
                         Map<String, Object> map2 = new HashMap<String, Object>();
@@ -282,21 +277,21 @@ public class SmartGrid {
                         if(json4.getIntValue("status")==200){
                             List<search_param> sp = new ArrayList<search_param>();
                             JSONArray a = (JSONArray) JSONArray.parse(json4.getJSONArray("data").toString());
-                            if(a!=null){
+                            if(!a.isEmpty()){
                                 for (int i=0;i<a.size();i++){
                                     sp.add(JSONObject.toJavaObject((JSON)a.get(i), search_param.class));
                                 }
 
                                 DefaultListModel defaultListModel = new DefaultListModel();
                                 for (int i=0;i<sp.size();i++){
-//                            System.out.println(sp.get(i).getid());
                                     defaultListModel.add(i, "id = "+sp.get(i).getid()+",DO = "+sp.get(i).getOwner());
                                 }
 
                                 id_list.setModel(defaultListModel);
+                                JOptionPane.showMessageDialog(null, "查询成功！请选择您想下载并解密的文件！");
+                            }else{
+                                JOptionPane.showMessageDialog(null, "查询失败！数据库中没有您想要的文件！");
                             }
-
-                            JOptionPane.showMessageDialog(null, "查询成功！请选择您想下载并解密的文件！");
                         }else {
                             JOptionPane.showMessageDialog(null, "查询失败！数据库中没有您想要的文件！");
                         }
@@ -438,7 +433,9 @@ public class SmartGrid {
         if(!reg_name.equals("")){
             if(!reg_pass.equals("")){
                 //  生成用户的公钥和私钥
-                Map<String, Element> key_map = pf.KeyGen(Zq,g1,g2);
+                Element g1 = pf.G1.newRandomElement().getImmutable();
+                Element g2 = pf.G2.newRandomElement().getImmutable();
+                Map<String, Element> key_map = pf.KeyGen(pf.Zq,g1,g2);
                 Element g1_e_alpha = key_map.get("sk"); //用户私钥
                 Element g2_e_alpha = key_map.get("pk_h"); //h，用户公钥为{g1, g2, h}.
                 String pk_g1 = pf.hexBytesToString(g1.duplicate().toBytes());
@@ -475,8 +472,8 @@ public class SmartGrid {
                         //.out(new FileOutputStream("保存地址"))              //下载的话，设置这个方法,否则不要设置
                         //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
                         ;
-                String result2 = HttpClientUtil.post(config);
-
+                String result = HttpClientUtil.post(config);
+                JSONObject regResp = JSON.parseObject(result);
 
                 String url2 = "http://127.0.0.1:8181/local/save_sk";
                 Map<String, Object> map2 = new HashMap<String, Object>();
@@ -487,7 +484,7 @@ public class SmartGrid {
                         .headers(headers)	//设置headers，不需要时则无需设置
                         .timeout(10000) 		//超时
                         .url(url2)           //设置请求的url
-                        .map(map)			//设置请求参数，没有则无需设置
+                        .map(map2)			//设置请求参数，没有则无需设置
                         .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
                         //.client(client)     //如果只是简单使用，无需设置，会自动获取默认的一个client对象
                         //.inenc("utf-8")   //设置请求编码，如果请求返回一直，不需要再单独设置
@@ -497,10 +494,9 @@ public class SmartGrid {
                         //.out(new FileOutputStream("保存地址"))              //下载的话，设置这个方法,否则不要设置
                         //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
                         ;
-                String result3 = HttpClientUtil.post(config2);
-                JSONObject regResp3 = JSON.parseObject(result3);
+                String result2 = HttpClientUtil.post(config2);
                 JSONObject regResp2 = JSON.parseObject(result2);
-                if(regResp2.getIntValue("status") == 200 && regResp3.getIntValue("status") == 200){
+                if(regResp.getIntValue("status") == 200 && regResp2.getIntValue("status") == 200){
                     Reg_dialog.setVisible(true);
                     String complete_pk = "{"+pk_g1+","+pk_g2+","+pk_h+"}";
                     pk_textField.setText(complete_pk);
@@ -749,6 +745,8 @@ public class SmartGrid {
         del_label = new JLabel();
         del_textField = new JTextField();
         del_button = new JButton();
+        back_panel = new JPanel();
+        userback_button = new JButton();
         Manager = new JFrame();
         panel3 = new JPanel();
         manage_label = new JLabel();
@@ -1167,6 +1165,22 @@ public class SmartGrid {
                     }
                 }
                 tabbedPane1.addTab("\u5220\u9664", del_panel);
+
+                //======== back_panel ========
+                {
+                    back_panel.setLayout(new GridBagLayout());
+                    ((GridBagLayout)back_panel.getLayout()).columnWidths = new int[] {0, 105, 55, 105, 0, 0};
+                    ((GridBagLayout)back_panel.getLayout()).rowHeights = new int[] {0, 0};
+                    ((GridBagLayout)back_panel.getLayout()).columnWeights = new double[] {0.0, 0.0, 0.0, 0.0, 0.0, 1.0E-4};
+                    ((GridBagLayout)back_panel.getLayout()).rowWeights = new double[] {0.0, 1.0E-4};
+                    //---- back_button ----
+                    userback_button.setText("退出");
+                    userback_button.addActionListener(e -> back_buttonActionPerformed(e));
+                    back_panel.add(userback_button, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
+                            GridBagConstraints.CENTER, GridBagConstraints.BOTH,
+                            new Insets(0, 0, 0, 5), 0, 0));
+                }
+                tabbedPane1.addTab("退出", back_panel);
             }
             UserContentPane.add(tabbedPane1);
             tabbedPane1.setBounds(0, 0, 405, 265);
@@ -1357,26 +1371,9 @@ public class SmartGrid {
     }
 
     public static void main(String[] args){
-//        FlatLightLaf.install();
         FlatDarculaLaf.install();
-        // 一、基于特定椭圆曲线类型生成Pairing实例
-        // 1.从文件导入椭圆曲线参数
-        bp = PairingFactory.getPairing("a.properties");
-
-        G1 = bp.getG1();
-        G2 = bp.getG2();
-        GT = bp.getGT();
-        Zq = bp.getZr();
-
-        g1 = G1.newRandomElement().getImmutable();
-        g2 = G2.newRandomElement().getImmutable();
-
         SmartGrid sg = new SmartGrid();
-//        sg.User.setVisible(true);
         sg.Login.setVisible(true);
-
-//        sg.Manager.setVisible(true);
-
     }
 
     // JFormDesigner - Variables declaration - DO NOT MODIFY  //GEN-BEGIN:variables
@@ -1424,6 +1421,8 @@ public class SmartGrid {
     private JLabel del_label;
     private JTextField del_textField;
     private JButton del_button;
+    private JPanel back_panel;
+    private JButton userback_button;
     private JFrame Manager;
     private JPanel panel3;
     private JLabel manage_label;

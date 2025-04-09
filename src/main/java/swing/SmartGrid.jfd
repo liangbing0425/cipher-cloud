@@ -327,6 +327,18 @@ new FormModel {
 				}, new FormLayoutConstraints( null ) {
 					"title": "查询"
 				} )
+                add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
+                    name: "back_panel"
+                    add( new FormComponent( "javax.swing.JButton" ) {
+                        name: "back_button"
+                        "text": "退出"
+                        addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "back_buttonActionPerformed", true ) )
+                    }, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+                        "gridx": 3
+                    } )
+                }, new FormLayoutConstraints( null ) {
+                    "title": "退出"
+                } )
 				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
 					name: "del_panel"
 					add( new FormComponent( "javax.swing.JLabel" ) {

@@ -42,8 +42,7 @@ public class pemks_function {
     static byte[] sm4_cipherText = null;
     static byte[] sm4_decryptedData = null;
     static int l1 = 5;
-//    static String CT = "";   //DO生成的加密索引
-//    static String Tw = "";   //用户生成的陷门
+
     public static Pairing bp = PairingFactory.getPairing("a.properties");
 
     public  static  Field G1 = bp.getG1();
@@ -260,7 +259,6 @@ public class pemks_function {
 
     public static Map<String, String> index_encryption(Pairing bp, Field Zq, Element g1, Element g2, Element g2_e_alpha, String file_cipher, String sp) {
         /**            分词，提取关键字           **/
-//        String sp = "C:\\Users\\97444\\Desktop\\a.txt";//原始文件
         List<String> keywordList = HanLP.extractKeyword(readFileContent(sp), l1);    //W ={w1, w2, ..., wl1 }
         String ss = String.join(",", keywordList);
         System.out.println(keywordList);
