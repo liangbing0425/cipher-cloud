@@ -358,7 +358,9 @@ public class SmartGrid {
                 String[] CT_split = download_CT.split(",");
                 String CF = CT_split[CT_split.length - 1];
                 CF = CF.replaceAll("[{}]", ""); // 移除 {}
-                String dp = "D:\\Code\\job\\order\\cipher-cloud\\"+sID+"_plain.txt";
+                String path = SmartGrid.class.getResource("").getPath();
+                String baseDir = new File(path).getParentFile().getParentFile().getParentFile().getParentFile().getPath();
+                String dp = baseDir+File.separator+sID+"_plain.txt";
                 String resultfile = pf.file_decryption(secret_kf, CF, dp);
             }
         }else {
@@ -696,6 +698,16 @@ public class SmartGrid {
     private void back_buttonActionPerformed(ActionEvent e) {
         Manager.setVisible(false);
         Login_user = "";
+        name_textField.setText("");
+        name_textField2.setText("");
+        passwordField1.setText("");
+        passwordField2.setText("");
+        search_textField.setText("");
+        id_list.setModel(new DefaultListModel());
+        choose_textField.setText("");
+        touser_textField.setText("");
+        keywords_textArea.setText("");
+        Login.setVisible(false);
         Login.setVisible(true);
     }
 
