@@ -654,7 +654,7 @@ public class SmartGrid {
     }
 
     private void createUIComponents() {
-        // TODO: add custom component creation code here
+        // : add custom component creation code here
     }
 
     private void deluser_buttonActionPerformed(ActionEvent e) throws HttpProcessException {
