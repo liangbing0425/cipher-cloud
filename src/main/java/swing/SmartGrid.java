@@ -402,8 +402,8 @@ public class SmartGrid {
                 //.files(new String[]{"d:/1.txt","d:/2.txt"})      //上传的话，传递文件路径，一般还需map配置，设置服务器保存路径
                 ;
         String result2 = HttpClientUtil.post(config);
-
-        if(result2.equals("success")){
+        JSONObject json2 = JSON.parseObject(result2);
+        if(json2.getIntValue("status")==200){
             String url2 = "http://127.0.0.1:8181/local/del_file";
             Map<String, Object> map2 = new HashMap<String, Object>();
             map2.put("delID", delID);
@@ -415,9 +415,12 @@ public class SmartGrid {
                     .encoding("utf-8")  //设置请求和返回编码，默认就是Charset.defaultCharset()
                     ;
             String result = HttpClientUtil.post(config2);
+            JSONObject json = JSON.parseObject(result);
+            if(json.getIntValue("status")==200){
 
+            }
             JOptionPane.showMessageDialog(null, "删除成功！");
-        }else if(result2.equals("non_exist")){
+        }else if(json2.getIntValue("status")==500){
             JOptionPane.showMessageDialog(null, "要删除的文件不存在！");
         }else{
             JOptionPane.showMessageDialog(null, "您无权删除这个文件！");
