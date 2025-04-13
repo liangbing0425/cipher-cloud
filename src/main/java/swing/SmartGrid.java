@@ -1189,7 +1189,7 @@ public class SmartGrid {
                     ((GridBagLayout)back_panel.getLayout()).columnWeights = new double[] {0.0, 0.0, 0.0, 0.0, 0.0, 1.0E-4};
                     ((GridBagLayout)back_panel.getLayout()).rowWeights = new double[] {0.0, 1.0E-4};
                     //---- back_button ----
-                    userback_button.setText("退出");
+                    userback_button.setText("退出登录");
                     userback_button.addActionListener(e -> back_buttonActionPerformed(e));
                     back_panel.add(userback_button, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
                             GridBagConstraints.CENTER, GridBagConstraints.BOTH,

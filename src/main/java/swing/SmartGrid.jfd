@@ -337,7 +337,7 @@ new FormModel {
                         "gridx": 3
                     } )
                 }, new FormLayoutConstraints( null ) {
-                    "title": "退出"
+                    "title": "退出登录"
                 } )
 				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class com.jformdesigner.runtime.NullLayout ) ) {
 					name: "del_panel"
