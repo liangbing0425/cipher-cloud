@@ -706,6 +706,18 @@ public class SmartGrid {
         passwordField1.setText("");
         passwordField2.setText("");
         search_textField.setText("");
+        //---- manage_table ----
+        Object[][] cellData=null;
+        String[] headers = { "用户名","密码" };
+        model = new DefaultTableModel(cellData, headers) {
+            private static final long serialVersionUID = 1L;
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        manage_table.setModel(model);
+
+        manage_table.setModel(model);
         id_list.setModel(new DefaultListModel());
         choose_textField.setText("");
         touser_textField.setText("");
